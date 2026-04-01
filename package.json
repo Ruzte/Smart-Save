@@ -2,21 +2,44 @@
   "name": "smart-save",
   "version": "0.1.0",
   "private": true,
+  "main": "main.js",
   "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^7.2.0",
+    "@fortawesome/free-solid-svg-icons": "^7.2.0",
+    "@fortawesome/react-fontawesome": "^3.2.0",
     "@testing-library/dom": "^10.4.1",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^13.5.0",
+    "better-sqlite3": "^12.6.2",
+    "electron": "^40.6.1",
+    "electron-builder": "^26.8.1",
+    "googleapis": "^171.4.0",
+    "open": "^10.2.0",
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
-    "react-scripts": "5.0.1",
+    "react-scripts": "^5.0.1",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "electron": "electron .",
+    "dev": "concurrently \"cross-env BROWSER=none npm start\" \"wait-on http://localhost:3000 && electron .\""
+  },
+  "build": {
+    "appId": "com.yourname.smartsave",
+    "productName": "Smart Save",
+    "files": [
+      "build/**/*",
+      "main.js",
+      "preload.js",
+      "gmailService.js",
+      "token.json",
+      "credentials.json"
+    ]
   },
   "eslintConfig": {
     "extends": [
@@ -35,5 +58,11 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "cross-env": "^10.1.0",
+    "electron-rebuild": "^3.2.9",
+    "wait-on": "^9.0.4"
   }
 }
